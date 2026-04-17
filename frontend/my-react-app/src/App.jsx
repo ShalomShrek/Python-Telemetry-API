@@ -21,7 +21,11 @@ function App() {
 
             <h2>Alerts</h2>
             {alerts.map(a => (
-                <div key={a.id} style={{ color: 'red' }}>{a.message}</div>
+                <><div key={a.id} style={{ color: 'red' }}>{a.message}</div><button onClick={() => {
+                    api.delete(`/alerts/${a.id}`).then(() => {
+                        setAlerts(alerts.filter(alert => alert.id !== a.id))
+                    })
+                } }>Delete</button></>
             ))}
 
 

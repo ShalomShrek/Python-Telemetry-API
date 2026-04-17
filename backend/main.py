@@ -59,3 +59,12 @@ def list_telemetry(db: Session = Depends(get_db)):
 @app.get("/api/alerts") #endpoint to retrieve generated alerts, ordered by creation time in descending order.
 def list_alerts(db: Session = Depends(get_db)):
     return db.query(Alert).order_by(Alert.created_at.desc()).all()
+
+@app.delete("/api/alerts/{alert_id}") #endpoint to delete a specific alert by its ID, allowing users to manage and remove alerts as needed.
+def delete_alert(alert_id: int, db: Session = Depends(get_db)):
+    alert = db.query(Alert).filter(Alert.id == alert_id).first()
+    if alert:
+        db.delete(alert)
+        db.commit()
+        return {"status": "deleted"}
+    return {"status": "not found"}
